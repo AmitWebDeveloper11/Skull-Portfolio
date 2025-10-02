@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Portal - John Doe | Skull Portfolio | Dark Collaboration Gateway</title>
+    <meta name="description" content="Connect with John Doe for fearless skull-inspired creative projects. Engage through multiple pathways for inquiries and collaborations." />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="icon" type="image/x-icon" href="public/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Oswald:wght@400;700&family=Playfair+Display:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fskullport5124back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+    <style>
+        :root {
+            --background: #0a0a0a;
+            --primary: #1a1a1a;
+            --secondary: #2a2a2a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --accent: #ff4d4d;
+            --surface: #333333;
+            --success: #4A5D23;
+        }
+
+        .bg-background { background-color: var(--background); }
+        .bg-primary { background-color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-text-primary { color: var(--text-primary); }
+        .text-text-secondary { color: var(--text-secondary); }
+        .text-accent { color: var(--accent); }
+        .border-surface { border-color: var(--surface); }
+        .bg-success { background-color: var(--success); }
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--background);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            padding: 12px 24px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn-primary:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(255, 77, 77, 0.3);
+        }
+        .animate-gothic-pulse {
+            animation: gothic-pulse 3s infinite ease-in-out;
+        }
+        @keyframes gothic-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+        .card-gothic {
+            background: var(--primary);
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .card-gothic:hover {
+            transform: translateY(-5px);
+        }
+        .shadow-dramatic {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+        .skull-overlay {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="rgba(255,77,77,0.1)"><path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/></svg>');
+            background-size: 100px;
+            background-repeat: repeat;
+            opacity: 0.05;
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent) !important;
+            box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-text-primary overflow-x-hidden">
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b border-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="homepage.html" class="flex items-center space-x-2">
+                        <svg class="w-10 h-10 text-accent animate-gothic-pulse" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+                        </svg>
+                        <span class="font-cinzel text-2xl font-bold text-accent tracking-wide">John Doe</span>
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage.html" class="text-text-secondary hover:text-accent transition-smooth font-inter font-medium tracking-wide">Home</a>
+                    <a href="portfolio_showcase.html" class="text-text-secondary hover:text-accent transition-smooth font-inter font-medium tracking-wide">Portfolio</a>
+                    <a href="contact_portal.html" class="text-text-primary hover:text-accent transition-smooth font-inter font-medium tracking-wide">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-text-primary hover:text-accent transition-smooth">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-background border-t border-surface">
+            <a href="homepage.html" class="block px-4 py-2 text-text-primary hover:text-accent font-oswald font-medium tracking-wide">Home</a>
+            <a href="portfolio_showcase.html" class="block px-4 py-2 text-text-secondary hover:text-accent font-oswald font-medium tracking-wide">Portfolio</a>
+            <a href="contact_portal.html" class="block px-4 py-2 text-text-secondary hover:text-accent font-oswald font-medium tracking-wide">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-24 pb-12 overflow-hidden">
+        <div class="skull-overlay"></div>
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?q=80&w=2942&auto=format&fit=crop" alt="Dark skull-inspired workspace" class="w-full h-full object-cover opacity-20" loading="lazy" onerror="this.src='https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2'; this.onerror=null;" />
+        </div>
+
+        <!-- Animated Skull Element -->
+        <div class="absolute top-1/4 right-1/4 z-10 opacity-30 animate-gothic-pulse">
+            <svg class="w-40 h-40 text-accent" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+            </svg>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-6 animate-fade-in tracking-tight">
+                Dark <span class="text-accent">Collaboration</span> Gateway
+            </h1>
+            <p class="font-inter text-xl md:text-2xl text-text-secondary mb-8 max-w-2xl mx-auto animate-slide-up leading-relaxed">
+                Unleash your vision through skull-forged creative rebellion. 
+                Multiple pathways await your fearless ambition.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Methods Section -->
+    <section class="py-16 bg-primary relative">
+        <div class="skull-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Direct Contact -->
+                <div class="card-gothic text-center group">
+                    <div class="mb-6">
+                        <svg class="w-14 h-14 text-accent mx-auto group-hover:scale-110 transition-transform animate-gothic-pulse" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold mb-4 tracking-tight">Direct Contact</h3>
+                    <div class="space-y-3">
+                        <p class="text-text-secondary font-inter">
+                            <span class="text-accent">Email:</span><br />
+                            john@skullportfolio.com
+                        </p>
+                        <p class="text-text-secondary font-inter">
+                            <span class="text-accent">Phone:</span><br />
+                            +1 (555) 123-4567
+                        </p>
+                        <p class="text-text-secondary font-inter">
+                            <span class="text-accent">Response Time:</span><br />
+                            Within 24 hours
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Creative Consultation -->
+                <div class="card-gothic text-center group">
+                    <div class="mb-6">
+                        <svg class="w-14 h-14 text-accent mx-auto group-hover:scale-110 transition-transform animate-gothic-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold mb-4 tracking-tight">Creative Consultation</h3>
+                    <p class="text-text-secondary font-inter mb-4 leading-relaxed">
+                        30-minute discovery call to forge your skull-inspired vision.
+                    </p>
+                    <button class="btn-primary w-full">Book Consultation</button>
+                </div>
+
+                <!-- Emergency Creative -->
+                <div class="card-gothic text-center group">
+                    <div class="mb-6">
+                        <svg class="w-14 h-14 text-accent mx-auto group-hover:scale-110 transition-transform animate-gothic-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold mb-4 tracking-tight">Emergency Creative</h3>
+                    <p class="text-text-secondary font-inter mb-4 leading-relaxed">
+                        Urgent needs? The skull rebellion strikes fast.
+                    </p>
+                    <p class="text-accent font-oswald font-bold tracking-wide">+1 (555) 911-DARK</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Contact Form Section -->
+    <section class="py-20 bg-secondary relative">
+        <div class="skull-overlay"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+                    Project <span class="text-accent">Inquiry</span>
+                </h2>
+                <p class="font-inter text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
+                    Unleash your vision with skull-forged creativity. Share your ambitions and let's create chaos.
+                </p>
+            </div>
+
+            <form class="card-gothic max-w-3xl mx-auto" id="projectForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Name -->
+                    <div>
+                        <label for="name" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                            Full Name *
+                        </label>
+                        <input type="text" id="name" name="name" required class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth" />
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                            Email Address *
+                        </label>
+                        <input type="email" id="email" name="email" required class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth" />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <!-- Company -->
+                    <div>
+                        <label for="company" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                            Company/Organization
+                        </label>
+                        <input type="text" id="company" name="company" class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth" />
+                    </div>
+
+                    <!-- Phone -->
+                    <div>
+                        <label for="phone" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                            Phone Number
+                        </label>
+                        <input type="tel" id="phone" name="phone" class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth" />
+                    </div>
+                </div>
+
+                <!-- Project Type -->
+                <div class="mb-6">
+                    <label for="projectType" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                        Project Type *
+                    </label>
+                    <select id="projectType" name="projectType" required class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth">
+                        <option value>Select Project Type</option>
+                        <option value="brand-identity">Skull-Inspired Brand Identity</option>
+                        <option value="web-design">Dark Web Design</option>
+                        <option value="packaging">Gothic Packaging Design</option>
+                        <option value="event-branding">Rebellious Event Branding</option>
+                        <option value="print-design">Edgy Print Design</option>
+                        <option value="creative-direction">Dark Creative Direction</option>
+                        <option value="collaboration">Skull Rebellion Collaboration</option>
+                        <option value="other">Other Dark Creative Services</option>
+                    </select>
+                </div>
+
+                <!-- Creative Ambition Level -->
+                <div class="mb-6">
+                    <label class="block text-text-primary font-oswald font-medium mb-4 tracking-wide">
+                        Creative Ambition Level *
+                    </label>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="ambition" value="safe" required class="text-accent focus:ring-accent focus:ring-2" />
+                            <span class="font-inter text-text-secondary">Safe & Traditional</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="ambition" value="bold" required class="text-accent focus:ring-accent focus:ring-2" />
+                            <span class="font-inter text-text-secondary">Bold & Distinctive</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="radio" name="ambition" value="fearless" required class="text-accent focus:ring-accent focus:ring-2" />
+                            <span class="font-inter text-accent">Fearless Skull Rebellion</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="mb-6">
+                    <label for="timeline" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                        Project Timeline *
+                    </label>
+                    <select id="timeline" name="timeline" required class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth">
+                        <option value>Select Timeline</option>
+                        <option value="rush">Rush (1-2 weeks)</option>
+                        <option value="standard">Standard (3-4 weeks)</option>
+                        <option value="extended">Extended (5-8 weeks)</option>
+                        <option value="flexible">Flexible Timeline</option>
+                    </select>
+                </div>
+
+                <!-- Budget Range -->
+                <div class="mb-6">
+                    <label for="budget" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                        Budget Range
+                    </label>
+                    <select id="budget" name="budget" class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth">
+                        <option value>Select Budget Range</option>
+                        <option value="under-5k">Under $5,000</option>
+                        <option value="5k-10k">$5,000 - $10,000</option>
+                        <option value="10k-25k">$10,000 - $25,000</option>
+                        <option value="25k-50k">$25,000 - $50,000</option>
+                        <option value="over-50k">Over $50,000</option>
+                        <option value="discuss">Let's Discuss</option>
+                    </select>
+                </div>
+
+                <!-- Project Description -->
+                <div class="mb-6">
+                    <label for="description" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                        Project Description *
+                    </label>
+                    <textarea id="description" name="description" rows="6" required placeholder="Describe your dark vision, goals, and what fuels this project. What skull-inspired story do you want to tell?" class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth resize-vertical"></textarea>
+                </div>
+
+                <!-- Creative Inspiration -->
+                <div class="mb-8">
+                    <label for="inspiration" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                        Creative Inspiration & References
+                    </label>
+                    <textarea id="inspiration" name="inspiration" rows="4" placeholder="Share skull-themed visual references, inspirations, or examples that fuel your vision..." class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth resize-vertical"></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn-primary text-lg px-8 py-4">Submit Dark Inquiry</button>
+                    <p class="text-text-secondary font-inter text-sm mt-4">
+                        * Required fields. We'll respond within 24 hours.
+                    </p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Collaboration Invitation Section -->
+    <section class="py-20 bg-background relative">
+        <div class="skull-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-6 tracking-tight">
+                        Skull <span class="text-accent">Collaboration</span>
+                    </h2>
+                    <p class="font-inter text-lg text-text-secondary mb-6 leading-relaxed">
+                        Rebels, visionaries, and dark creatives—join the skull rebellion. Let's forge unforgettable work in the shadows.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Joint skull-inspired projects</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Dark skill exchange</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Gothic mentorship</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Underground networking</span>
+                        </div>
+                    </div>
+                    <a href="mailto:collaborate@skullportfolio.com" class="btn-primary">Propose Dark Collaboration</a>
+                </div>
+                <div class="relative">
+                    <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Skull-inspired collaboration workspace" class="w-full h-96 object-cover rounded-lg shadow-dramatic" loading="lazy" onerror="this.src='https://images.pixabay.com/photo/2017/01/18/16/46/hong-kong-1990268_1280.jpg'; this.onerror=null;" />
+                    <div class="absolute -bottom-4 -right-4 w-28 h-28 bg-accent rounded-full flex items-center justify-center opacity-90 animate-gothic-pulse">
+                        <svg class="w-14 h-14 text-background" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Availability Calendar Section -->
+    <section class="py-20 bg-primary relative">
+        <div class="skull-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+                    Dark <span class="text-accent">Availability</span>
+                </h2>
+                <p class="font-inter text-xl text-text-secondary max-w-2xl mx-auto leading-relaxed">
+                    Current capacity for skull-forged projects and engagement types
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Current Status -->
+                <div class="card-gothic text-center">
+                    <div class="mb-4">
+                        <div class="w-4 h-4 bg-success rounded-full mx-auto mb-2"></div>
+                        <h3 class="font-playfair text-lg font-bold tracking-tight">Available</h3>
+                    </div>
+                    <p class="text-text-secondary font-inter text-sm">
+                        Forging new projects from January 2025
+                    </p>
+                </div>
+
+                <!-- Response Time -->
+                <div class="card-gothic text-center">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-accent mx-auto mb-2 animate-gothic-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <h3 class="font-playfair text-lg font-bold tracking-tight">24 Hours</h3>
+                    </div>
+                    <p class="text-text-secondary font-inter text-sm">
+                        Swift response for dark inquiries
+                    </p>
+                </div>
+
+                <!-- Project Capacity -->
+                <div class="card-gothic text-center">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-accent mx-auto mb-2 animate-gothic-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <h3 class="font-playfair text-lg font-bold tracking-tight">2-3 Projects</h3>
+                    </div>
+                    <p class="text-text-secondary font-inter text-sm">
+                        Focused capacity for quality rebellion
+                    </p>
+                </div>
+
+                <!-- Preferred Projects -->
+                <div class="card-gothic text-center">
+                    <div class="mb-4">
+                        <svg class="w-10 h-10 text-accent mx-auto mb-2 animate-gothic-pulse" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+                        </svg>
+                        <h3 class="font-playfair text-lg font-bold tracking-tight">Dark Brands</h3>
+                    </div>
+                    <p class="text-text-secondary font-inter text-sm">
+                        Seeking fearless skull-inspired challenges
+                    </p>
+                </div>
+            </div>
+
+            <!-- Upcoming Schedule -->
+            <div class="max-w-2xl mx-auto">
+                <h3 class="font-playfair text-2xl font-bold text-center mb-8 tracking-tight">Dark Schedule</h3>
+                <div class="space-y-4">
+                    <!-- Schedule Item 1 -->
+                    <div class="card-gothic">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-playfair font-bold text-lg tracking-tight">Dark Consultation Slots</h4>
+                                <p class="text-text-secondary font-inter">30-minute calls for skull-inspired visions</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-accent font-oswald font-medium tracking-wide">Dec 28 - Jan 3</p>
+                                <p class="text-text-secondary font-inter text-sm">Limited availability</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedule Item 2 -->
+                    <div class="card-gothic">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-playfair font-bold text-lg tracking-tight">New Project Onboarding</h4>
+                                <p class="text-text-secondary font-inter">Forging major skull brand identities</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-accent font-oswald font-medium tracking-wide">January 2025</p>
+                                <p class="text-text-secondary font-inter text-sm">2 slots available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Newsletter Section -->
+    <section class="py-20 bg-secondary relative">
+        <div class="skull-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Social Media Updates -->
+                <div>
+                    <h2 class="font-playfair text-3xl font-bold mb-6 tracking-tight">
+                        Recent <span class="text-accent">Dark Updates</span>
+                    </h2>
+                    <div class="space-y-6">
+                        <!-- Social Update 1 -->
+                        <div class="card-gothic">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center flex-shrink-0 animate-gothic-pulse">
+                                    <svg class="w-6 h-6 text-background" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-inter text-text-secondary mb-2 leading-relaxed">
+                                        Forged a dark rebrand for an underground music label. The skull aesthetic unleashed their true rebellion.
+                                    </p>
+                                    <p class="text-accent font-oswald text-sm tracking-wide">2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Update 2 -->
+                        <div class="card-gothic">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center flex-shrink-0 animate-gothic-pulse">
+                                    <svg class="w-6 h-6 text-background" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-inter text-text-secondary mb-2 leading-relaxed">
+                                        In the shadows: The skull-driven creative process is chaotic, but the transformation is eternal. Case study coming soon.
+                                    </p>
+                                    <p class="text-accent font-oswald text-sm tracking-wide">5 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="mt-8">
+                        <h3 class="font-playfair text-xl font-bold mb-4 tracking-tight">Follow the Dark Journey</h3>
+                        <div class="flex space-x-4">
+                            <a href="javascript:void(0)" class="w-10 h-10 bg-surface rounded-full flex items-center justify-center hover:bg-accent transition-smooth">
+                                <svg class="w-5 h-5 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </a>
+                            <a href="javascript:void(0)" class="w-10 h-10 bg-surface rounded-full flex items-center justify-center hover:bg-accent transition-smooth">
+                                <svg class="w-5 h-5 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                                </svg>
+                            </a>
+                            <a href="javascript:void(0)" class="w-10 h-10 bg-surface rounded-full flex items-center justify-center hover:bg-accent transition-smooth">
+                                <svg class="w-5 h-5 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Signup -->
+                <div>
+                    <h2 class="font-playfair text-3xl font-bold mb-6 tracking-tight">
+                        Dark <span class="text-accent">Insights</span>
+                    </h2>
+                    <p class="font-inter text-lg text-text-secondary mb-8 leading-relaxed">
+                        Join the skull rebellion. Get exclusive insights, behind-the-scenes chaos, and early access to dark creations.
+                    </p>
+
+                    <form class="card-gothic" id="newsletterForm">
+                        <div class="mb-6">
+                            <label for="newsletter-email" class="block text-text-primary font-oswald font-medium mb-2 tracking-wide">
+                                Email Address
+                            </label>
+                            <input type="email" id="newsletter-email" name="newsletter-email" required placeholder="your@email.com" class="w-full bg-background border border-surface rounded px-4 py-3 text-text-primary font-inter focus:border-accent focus:outline-none transition-smooth" />
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-text-primary font-oswald font-medium mb-4 tracking-wide">
+                                Dark Interests
+                            </label>
+                            <div class="space-y-2">
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="interests" value="design-process" class="text-accent focus:ring-accent focus:ring-2" />
+                                    <span class="font-inter text-text-secondary">Dark Design Process</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="interests" value="case-studies" class="text-accent focus:ring-accent focus:ring-2" />
+                                    <span class="font-inter text-text-secondary">Skull Project Case Studies</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="interests" value="industry-insights" class="text-accent focus:ring-accent focus:ring-2" />
+                                    <span class="font-inter text-text-secondary">Underground Insights</span>
+                                </label>
+                                <label class="flex items-center space-x-3 cursor-pointer">
+                                    <input type="checkbox" name="interests" value="creative-resources" class="text-accent focus:ring-accent focus:ring-2" />
+                                    <span class="font-inter text-text-secondary">Gothic Creative Resources</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full">Join the Skull Rebellion</button>
+
+                        <p class="text-text-secondary font-inter text-sm mt-4 text-center">
+                            No spam, just dark inspiration. Unsubscribe anytime.
+                        </p>
+                    </form>
+
+                    <!-- Newsletter Benefits -->
+                    <div class="mt-8 space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Weekly dark insights</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Behind-the-scenes chaos</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Early access to dark work</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-5 h-5 text-accent"
+
+ fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-inter text-text-secondary">Exclusive skull resources</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-background border-t border-surface py-12 relative">
+        <div class="skull-overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-10 h-10 text-accent animate-gothic-pulse" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zM9 9c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm4 0c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1-1-.45-1-1zm-1 4c-1.1 0-2-.9-2-2h4c0 1.1-.9 2-2 2z"/>
+                        </svg>
+                        <span class="font-cinzel text-2xl font-bold text-accent tracking-wide">John Doe</span>
+                    </div>
+                    <p class="text-text-secondary font-inter leading-relaxed">
+                        Where skulls fuel fearless creativity. Forging brands through dark, unrelenting vision.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-playfair text-lg font-bold mb-4 tracking-tight">Skull Paths</h3>
+                    <ul class="space-y-2">
+                        <li><a href="homepage.html" class="text-text-secondary hover:text-accent transition-smooth font-oswald tracking-wide">Home</a></li>
+                        <li><a href="portfolio_showcase.html" class="text-text-secondary hover:text-accent transition-smooth font-oswald tracking-wide">Portfolio</a></li>
+                        <li><a href="contact_portal.html" class="text-text-secondary hover:text-accent transition-smooth font-oswald tracking-wide">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-playfair text-lg font-bold mb-4 tracking-tight">Summon the Creator</h3>
+                    <div class="space-y-2">
+                        <p class="text-text-secondary font-inter">john@skullportfolio.com</p>
+                        <p class="text-text-secondary font-inter">+1 (555) 123-4567</p>
+                    </div>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="javascript:void(0)" class="text-text-secondary hover:text-accent transition-smooth">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="javascript:void(0)" class="text-text-secondary hover:text-accent transition-smooth">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-surface mt-8 pt-8 text-center">
+                <p class="text-text-secondary font-inter">
+                    © 2025 John Doe. Forged in Darkness. | Creator to Amit Pandey.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form validation and submission
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const requiredFields = this.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#cc0000';
+                } else {
+                    field.style.borderColor = '#2A2A2A';
+                }
+            });
+            
+            if (isValid) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Dark Inquiry Unleashed!';
+                submitBtn.style.backgroundColor = '#4A5D23';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.backgroundColor = '#ff4d4d';
+                    this.reset();
+                }, 3000);
+            }
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('#newsletter-email');
+            if (email.value.trim()) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Welcome to the Skull Rebellion!';
+                submitBtn.style.backgroundColor = '#4A5D23';
+                
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.backgroundColor = '#ff4d4d';
+                    this.reset();
+                }, 3000);
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navigation scroll effect with skull accent
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-background');
+                nav.classList.remove('bg-background/95');
+                nav.style.boxShadow = '0 2px 10px rgba(255, 77, 77, 0.2)';
+            } else {
+                nav.classList.add('bg-background/95');
+                nav.classList.remove('bg-background');
+                nav.style.boxShadow = 'none';
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileMenu = document.getElementById("mobile-menu");
+        menuToggle.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+        // Form field focus effects with skull vibe
+        document.querySelectorAll('input, textarea, select').forEach(field => {
+            field.addEventListener('focus', function() {
+                this.style.borderColor = '#ff4d4d';
+                this.style.boxShadow = '0 0 0 2px rgba(255, 77, 77, 0.2)';
+            });
+            field.addEventListener('blur', function() {
+                this.style.borderColor = '#2A2A2A';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // Creative ambition level selection effect
+        document.querySelectorAll('input[name="ambition"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'fearless') {
+                    this.closest('label').style.transform = 'scale(1.05)';
+                    this.closest('label').style.color = '#ff4d4d';
+                    setTimeout(() => {
+                        this.closest('label').style.transform = 'scale(1)';
+                        this.closest('label').style.color = '#b0b0b0';
+                    }, 200);
+                }
+            });
+        });
+
+        // Skull pulse animation on scroll
+        window.addEventListener('scroll', function() {
+            document.querySelectorAll('.animate-gothic-pulse').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.style.animationPlayState = 'running';
+                } else {
+                    el.style.animationPlayState = 'paused';
+                }
+            });
+        });
+    </script>
+    <script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

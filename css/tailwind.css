@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Custom animations and transitions */
+.transition-smooth {
+  transition: all 0.3s ease-in-out;
+}
+
+.animate-gothic-pulse {
+  animation: gothic-pulse 2s infinite ease-in-out;
+}
+
+@keyframes gothic-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.3;
+  }
+}
+
+/* Ensure mobile menu is styled properly */
+#mobile-nav {
+  @apply w-full bg-background;
+}
+
+#mobile-nav a {
+  @apply block py-2 text-center text-lg;
+}
+
+/* Fix navbar positioning */
+nav {
+  @apply sticky top-0 z-50;
+}
+:root {
+  /* Primary Colors */
+  --color-primary: #0A0A0A; /* gray-950 - Canvas authority, sophisticated darkness foundation */
+  --color-secondary: #1A1A1A; /* gray-900 - Subtle depth, content card backgrounds */
+  --color-accent: #8B0000; /* red-900 - Conversion focus, brand signature moments */
+  
+  /* Background Colors */
+  --color-background: #000000; /* black - Pure foundation, maximum contrast base */
+  --color-surface: #2A2A2A; /* gray-800 - Interactive elements, hover state definition */
+  
+  /* Text Colors */
+  --color-text-primary: #F5F5F5; /* gray-100 - Extended reading, comfortable contrast */
+  --color-text-secondary: #CCCCCC; /* gray-300 - Clear hierarchy, supporting information */
+  
+  /* Status Colors */
+  --color-success: #4A5D23; /* green-800 - Positive reinforcement, form confirmations */
+  --color-warning: #8B4513; /* amber-800 - Urgency without panic, gothic amber */
+  --color-error: #654321; /* brown-800 - Helpful concern, warm correction tone */
+  
+  /* Shadow Definitions */
+  --shadow-dramatic: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.3);
+  
+  /* Animation Timing */
+  --transition-smooth: 300ms ease-out;
+  --transition-reveal: 400ms ease-out;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-text-primary font-oswald font-medium px-6 py-3 rounded transition-all duration-300 hover:scale-105;
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .btn-primary:hover {
+    box-shadow: var(--shadow-dramatic);
+  }
+  
+  .card-gothic {
+    @apply bg-secondary border border-surface rounded-lg p-6;
+    box-shadow: var(--shadow-subtle);
+    transition: var(--transition-smooth);
+  }
+  
+  .card-gothic:hover {
+    @apply border-accent;
+    box-shadow: var(--shadow-dramatic);
+  }
+  
+  .portfolio-reveal {
+    transition: var(--transition-reveal);
+  }
+  
+  .portfolio-reveal:hover {
+    transform: scale(1.02);
+  }
+  
+  .gothic-border {
+    @apply border-2 border-accent;
+  }
+  
+  .text-accent-gothic {
+    font-family: 'Cinzel', serif;
+    color: var(--color-accent);
+  }
+}
+
+@layer utilities {
+  .shadow-dramatic {
+    box-shadow: var(--shadow-dramatic);
+  }
+  
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+  
+  .transition-reveal {
+    transition: var(--transition-reveal);
+  }
+}
